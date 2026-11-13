@@ -117,6 +117,20 @@ tasks.register('archiveReleaseJar') {
                     println "[AUTO-ARCHIVE] Successfully copied ${builtJar.name} to ${dir.absolutePath}"
                 }
             }
+
+            // External Vault Archive (OS-guarded for headless CI)
+            if (file("D:/Minecraft Mod Archive Jars").exists()) {
+                def fnLower = builtJar.name.toLowerCase()
+                if (!fnLower.endsWith("-dev.jar") && !fnLower.endsWith("-sources.jar") && !fnLower.endsWith("-common.jar") && !fnLower.endsWith("-all.jar") && !fnLower.endsWith("-javadoc.jar")) {
+                    def vaultDir = file("D:/Minecraft Mod Archive Jars/Max Elytra Fly Speed")
+                    vaultDir.mkdirs()
+                    copy {
+                        from builtJar
+                        into vaultDir
+                    }
+                    println "[DEPLOY-POINT-3] Copied ${builtJar.name} to external vault: ${vaultDir.canonicalPath}"
+                }
+            }
         }
     }
 }
