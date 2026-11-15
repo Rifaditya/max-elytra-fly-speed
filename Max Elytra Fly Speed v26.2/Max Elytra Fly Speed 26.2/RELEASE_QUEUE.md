@@ -4,7 +4,7 @@ This file tracks which built versions (from `/Archive/builds/`) have been manual
 
 ## 🚀 Published & Backlog Queue
 
-- [ ] **1.0.26+26.2** (2026-10-17) - Universal YACL Config Screen Generator Migration: Replaced custom YaclScreenHelper with zero-boilerplate UniversalConfigScreen and @ConfigOption.
+- [x] **1.0.26+26.2** (2026-10-17) - Universal YACL Config Screen Generator Migration: Replaced custom YaclScreenHelper with zero-boilerplate UniversalConfigScreen and @ConfigOption.
 - [x] **`1.0.25+26.2`** (2026-09-05) - - **YACL v3 Migration**: Replaced Cloth Config screen with YetAnotherConfigLib v3. - - **Ko-fi Support Integration**: Added top-pinned solo developer support button linking directly to Ko-fi in config screen.
 - [x] **`1.0.24+26.2`** (2026-09-05) - Shield ModMenu with Deferred Reflection Classloading.
 - [x] **`1.0.23+26.2`** (2026-09-05) - Fix Cloth Config NPE & Add Category with Ko-fi Support Banner.
@@ -22,10 +22,10 @@ This file tracks which built versions (from `/Archive/builds/`) have been manual
 - [ ] **`1.0.11+26.2`** (2026-08-26) - Headless JUnit Reality Test Suite.
 - [ ] **`1.0.10+26.2`** (2026-08-26) - Dynamic Drag Floor Scaling & High Speed Glide ([BL-MEFS-002]).
 - [ ] **`1.0.9+26.2`** (2026-08-26) - Rocket Boost Proportional Acceleration Scaling ([BL-MEFS-001]).
-- [ ] **`1.0.8+26.2`** (2026-07-22) - ModVersionGuard Knot ClassLoader Fix.
-- [ ] **`1.0.7+26.2`** (2026-07-22) - Forward Compatibility & Version Guard.
-- [ ] **`1.0.6`** (2026-07-20) - Increased default max speed limit to 50 blocks/sec and added vanilla equipped Elytra icon.
-- [ ] **`1.0.5`** (2026-07-16) - Split firework boost logic: vanilla math up to 30 blocks/sec, gradual drag-compensated math above.
+- [x] **`1.0.8+26.2`** (2026-07-22) - ModVersionGuard Knot ClassLoader Fix.
+- [x] **`1.0.7+26.2`** (2026-07-22) - Forward Compatibility & Version Guard.
+- [x] **`1.0.6`** (2026-07-20) - Increased default max speed limit to 50 blocks/sec and added vanilla equipped Elytra icon.
+- [x] **`1.0.5`** (2026-07-16) - Split firework boost logic: vanilla math up to 30 blocks/sec, gradual drag-compensated math above.
 - [x] **`1.0.4`** (SUPERSEDED) (2026-07-16) - Dynamic drag coefficient and smoother firework boost acceleration. Allows diving down to build speed.
 - [x] **`1.0.3`** (SUPERSEDED) (2026-07-16) - Gradual Elytra acceleration curve with drag compensation matching powered rails (0.06 blocks/tick acceleration).
 - [x] **`1.0.2`** (SUPERSEDED) (2026-07-16) - Gradual Elytra acceleration curve for rocket boosts. Prevents jarring instant acceleration at high speed caps.
