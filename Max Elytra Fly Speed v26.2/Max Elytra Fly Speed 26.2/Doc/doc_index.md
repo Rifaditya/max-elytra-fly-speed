@@ -4,9 +4,6 @@ Welcome to the central documentation hub for **Max Elytra Fly Speed**.
 
 ## 🧭 Navigation Hub
 
-### Core Concepts
-* **[Original Design Document](Concept/concept_max_elytra_fly_speed.md)**
-
 ### Player Guide
 * **[Player Guide & GameRules](Players/index.md)**
 
