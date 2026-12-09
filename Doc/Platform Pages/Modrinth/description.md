@@ -5,7 +5,7 @@
   <img src="https://img.shields.io/badge/Environment-Server_%26_Client-success?style=for-the-badge" alt="Server & Client">
   <img src="https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&logo=java" alt="Java 25">
   <img src="https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge" alt="License GPLv3">
-  <img src="https://img.shields.io/badge/Minecraft-1.20.1_|_1.21.x_|_26.x-brightgreen?style=for-the-badge" alt="Minecraft Versions">
+  <img src="https://img.shields.io/badge/Minecraft-26.1.2_to_26.3-brightgreen?style=for-the-badge" alt="Minecraft Versions">
 </p>
 
 # 🪽 Max Elytra Fly Speed
