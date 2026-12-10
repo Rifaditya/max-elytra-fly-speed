@@ -34,5 +34,5 @@
 ## ☕ 支援與鳴謝
 
 - **作者**：Dasik (Rifaditya)
-- **協議**：GNU GPLv3
+- **協議**：[Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 - **所屬系列**：即時滿足系列 (Instant Gratification Collection)

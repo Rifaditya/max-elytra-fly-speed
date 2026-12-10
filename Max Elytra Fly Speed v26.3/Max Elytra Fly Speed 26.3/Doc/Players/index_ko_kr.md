@@ -34,5 +34,5 @@
 ## ☕ 지원 및 크레딧
 
 - **제작자**: Dasik (Rifaditya)
-- **라이선스**: GNU GPLv3
+- **라이선스**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 - **컬렉션**: Instant Gratification Collection

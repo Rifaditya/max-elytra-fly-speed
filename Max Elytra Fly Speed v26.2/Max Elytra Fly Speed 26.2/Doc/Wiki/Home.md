@@ -33,4 +33,4 @@ Max Elytra Fly Speed unchains Elytra flight physics, replacing vanilla hard spee
 ## 📜 Copyright & License
 
 * **Author**: **Dasik (Rifaditya)**
-* **License**: **GNU General Public License v3.0 (GPLv3)**
+* **License**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)

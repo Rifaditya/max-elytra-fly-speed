@@ -34,5 +34,5 @@ Die Mod verwendet das native Minecraft-Gamerule-System, wodurch Änderungen sofo
 ## ☕ Support & Danksagung
 
 - **Autor**: Dasik (Rifaditya)
-- **Lizenz**: GNU GPLv3
+- **Lizenz**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 - **Kollektion**: Instant Gratification Collection

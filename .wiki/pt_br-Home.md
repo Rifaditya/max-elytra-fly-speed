@@ -43,5 +43,5 @@ O Max Elytra Fly Speed segue rigorosamente a política de **1 Jar 1 Versão**:
 ## 📜 Autoria & Licença
 
 * **Autor**: **Dasik (Rifaditya)**
-* **Licença**: **GNU General Public License v3.0 (GPLv3)**
+* **Licença**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 * **Repositório**: [GitHub Source Code](https://github.com/Rifaditya/max-elytra-fly-speed)

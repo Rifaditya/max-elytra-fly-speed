@@ -34,5 +34,5 @@ Mod ini menggunakan sistem aturan permainan (GameRules) bawaan Minecraft, sehing
 ## ☕ Dukungan & Penghargaan
 
 - **Pembuat**: Dasik (Rifaditya)
-- **Lisensi**: GNU GPLv3
+- **Lisensi**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 - **Koleksi**: Instant Gratification Collection

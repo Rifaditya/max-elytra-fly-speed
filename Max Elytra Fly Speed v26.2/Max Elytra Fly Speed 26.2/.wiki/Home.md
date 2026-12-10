@@ -45,5 +45,5 @@ Max Elytra Fly Speed is maintained in full lockstep parity across all active Min
 ## 📜 Copyright & License
 
 * **Author**: **Dasik (Rifaditya)**
-* **License**: **GNU General Public License v3.0 (GPLv3)**
+* **License**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 * **Repository**: [GitHub Source Code](https://github.com/Rifaditya/max-elytra-fly-speed) | [Issue Tracker](https://github.com/Rifaditya/max-elytra-fly-speed/issues)

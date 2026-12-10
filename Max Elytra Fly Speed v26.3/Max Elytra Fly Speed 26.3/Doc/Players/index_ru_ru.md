@@ -34,5 +34,5 @@
 ## ☕ Поддержка и благодарности
 
 - **Автор**: Dasik (Rifaditya)
-- **Лицензия**: GNU GPLv3
+- **Лицензия**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 - **Коллекция**: Instant Gratification Collection

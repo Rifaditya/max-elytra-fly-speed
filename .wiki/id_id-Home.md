@@ -43,4 +43,4 @@ Max Elytra Fly Speed mematuhi kebijakan **1 Jar 1 Version**:
 ## 📜 Lisensi & Pengembang
 
 * **Pengembang**: **Dasik (Rifaditya)**
-* **Lisensi**: **GNU General Public License v3.0 (GPLv3)**
+* **Lisensi**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)

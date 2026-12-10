@@ -34,5 +34,5 @@ Le mod utilise le système natif de règles de jeu de Minecraft, rendant les cha
 ## ☕ Support & Crédits
 
 - **Auteur** : Dasik (Rifaditya)
-- **Licence** : GNU GPLv3
+- **Licence** : [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 - **Collection** : Instant Gratification Collection

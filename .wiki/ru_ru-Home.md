@@ -43,4 +43,4 @@
 ## 📜 Лицензия и авторство
 
 * **Автор**: **Dasik (Rifaditya)**
-* **Лицензия**: **GNU General Public License v3.0 (GPLv3)**
+* **Лицензия**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
