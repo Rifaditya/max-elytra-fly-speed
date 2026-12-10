@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.instantgratification.maxelytraflyspeed.test;
 
 import net.instantgratification.maxelytraflyspeed.util.RocketBoostHelper;

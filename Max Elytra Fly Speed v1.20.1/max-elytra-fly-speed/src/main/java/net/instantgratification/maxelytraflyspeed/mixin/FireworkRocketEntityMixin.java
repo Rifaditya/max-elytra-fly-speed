@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.instantgratification.maxelytraflyspeed.mixin;
 
 // Verified against: FireworkRocketEntity.java (1.20.1 Mojmap)

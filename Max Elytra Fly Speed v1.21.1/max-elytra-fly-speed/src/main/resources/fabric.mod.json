@@ -11,7 +11,7 @@
         "homepage": "https://github.com/Rifaditya/max-elytra-fly-speed",
         "sources": "https://github.com/Rifaditya/max-elytra-fly-speed"
     },
-    "license": "GPL-3.0-or-later",
+    "license": "DSRL-1.0",
     "icon": "assets/max-elytra-fly-speed/icon.png",
     "environment": "*",
     "entrypoints": {

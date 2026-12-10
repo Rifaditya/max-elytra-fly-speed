@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.instantgratification.maxelytraflyspeed.test;
 
 import java.io.IOException;
@@ -25,8 +24,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DisplayName("Pillar 5: Sidedness & Mixin Contract Verification")
 class MaxElytraFlySpeedSidednessContractTest {
 
-    private static final String REQUIRED_HEADER = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
-
     @Test
     @DisplayName("Pillar 5: Common Sources Contain Zero Client Imports")
     void testCommonSidednessIsolation() throws IOException {
@@ -41,9 +38,8 @@ class MaxElytraFlySpeedSidednessContractTest {
                 String normalized = file.toString().replace('\\', '/');
                 String content = Files.readString(file, StandardCharsets.UTF_8);
 
-                assertTrue(
-                    content.startsWith(REQUIRED_HEADER),
-                    "Missing single-line GPLv3 license header on line 1 in: " + normalized
+                assertFalse((content).startsWith("// Copyright") || (content).contains("GNU GPLv3"),
+                    "Stale per-file copyright/license header on line 1 in: " + normalized
                 );
 
                 // Skip client classes and client GUI integrations
@@ -76,9 +72,8 @@ class MaxElytraFlySpeedSidednessContractTest {
             for (Path file : javaFiles) {
                 String normalized = file.toString().replace('\\', '/');
                 String content = Files.readString(file, StandardCharsets.UTF_8);
-                assertTrue(
-                    content.startsWith(REQUIRED_HEADER),
-                    "Missing single-line GPLv3 license header on line 1 in test file: " + normalized
+                assertFalse((content).startsWith("// Copyright") || (content).contains("GNU GPLv3"),
+                    "Stale per-file copyright/license header on line 1 in test file: " + normalized
                 );
             }
         }
