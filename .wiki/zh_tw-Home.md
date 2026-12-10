@@ -40,8 +40,8 @@ Max Elytra Fly Speed 嚴格遵循 **1 Jar 1 Version（單一 Jar 對應單一版
 
 ---
 
-## 📜 版權與開源許可
+## 📜 版權與授權許可
 
 * **作者**: **Dasik (Rifaditya)**
-* **開源協議**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
+* **授權協議**: [Dasik Source-on-Request License (DSRL v1.0)](https://rifaditya.github.io/DSRL/license.html)
 * **源碼倉庫**: [GitHub Source Code](https://github.com/Rifaditya/max-elytra-fly-speed)
