@@ -1,0 +1,195 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+    maven { url = "https://maven.terraformersmc.com/releases/" }
+    maven { url = "https://maven.shedaniel.me/" }
+    maven { url = "https://maven.isxander.dev/releases" }
+    maven { url = "https://jitpack.io" }
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    
+    implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    
+    implementation "net.dasik.social:dasik-library-fabric:${project.dasik_library_version}:fabric"
+
+    // MixinExtras for advanced injectors
+    implementation "io.github.llamalad7:mixinextras-fabric:0.4.1"
+    annotationProcessor "io.github.llamalad7:mixinextras-fabric:0.4.1"
+
+    // Optional GUI dependencies
+    compileOnly "dev.isxander:yet-another-config-lib:3.9.5+26.2-fabric"
+    compileOnly "com.terraformersmc:modmenu:18.0.0-beta.1"
+
+    // Testing
+    testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "loader_version", project.fabric_loader_version
+    inputs.property "minecraft_version", project.minecraft_version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+               "loader_version": project.fabric_loader_version,
+               "minecraft_version": project.minecraft_version
+    }
+}
+
+loom {
+    // Loom 1.15+ handles Mojang mappings natively. Do not declare mappings blocks.
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+}
+
+jar {
+    manifest {
+        attributes(
+            'License': 'DSRL v1.0',
+            'Implementation-License': 'DSRL-1.0',
+            'License-URL': 'https://github.com/Rifaditya/dasik-license/blob/main/DSRL-1.0.md'
+        )
+    }
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+afterEvaluate {
+    def targetJarTask = tasks.findByName('remapJar') ?: tasks.findByName('jar')
+    if (targetJarTask != null) {
+        def archiveTask = tasks.register('archiveReleaseJar') {
+            group = 'build'
+            description = 'Automatically copies built release JAR to central Archive Jar of all versions and Modrinth profile'
+            dependsOn targetJarTask
+            doLast {
+                def jarFile = targetJarTask.archiveFile.get().asFile
+                if (!jarFile.exists()) {
+                    jarFile = file("build/libs/${project.archives_base_name}-${project.mod_version}.jar")
+                }
+                if (jarFile.exists()) {
+                    // 1. Central Outer Archive (MC 26.4.1)
+                    def archiveDir = file("../../Archive Jar of all versions/MC 26.4.1")
+                    if (!archiveDir.exists()) {
+                        archiveDir.mkdirs()
+                    }
+                    copy {
+                        from jarFile
+                        into archiveDir
+                    }
+                    println "[AUTO-ARCHIVE] Successfully copied ${jarFile.name} to central Archive directory: ${archiveDir.canonicalPath}"
+
+                    // 2. Modrinth Profile Sync (if directory exists)
+                    def profilePaths = [
+                        "C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/26.4.1/mods",
+                        "C:/Users/fmrif/AppData/Roaming/ModrinthApp/profiles/Fabric 26.4.1/mods"
+                    ]
+                    profilePaths.each { p ->
+                        def modrinthProfileMods = file(p)
+                        if (modrinthProfileMods.exists()) {
+                            modrinthProfileMods.listFiles().each { f ->
+                                if (f.name.startsWith(project.archives_base_name) && f.name.endsWith(".jar") && f.name != jarFile.name) {
+                                    f.delete()
+                                    println "[MODRINTH-SYNC] Purged old version from launcher profile: ${f.name}"
+                                }
+                            }
+                            copy {
+                                from jarFile
+                                into modrinthProfileMods
+                            }
+                            println "[MODRINTH-SYNC] Deployed ${jarFile.name} to Modrinth profile mods folder: ${p}"
+                        }
+                    }
+
+                    // Central Release Hub Archives Sync
+                    File hubCandidate = projectDir
+                    File hubDir = null
+                    while (hubCandidate != null) {
+                        File checkDir = new File(hubCandidate, "minecraft-mod-release-hub")
+                        if (checkDir.exists()) {
+                            hubDir = checkDir
+                            break
+                        }
+                        hubCandidate = hubCandidate.parentFile
+                    }
+                    if (hubDir == null) {
+                        File fallback = new File("E:/Minecraft Project/minecraft-mod-release-hub")
+                        if (fallback.exists()) hubDir = fallback
+                    }
+                    if (hubDir != null && hubDir.exists()) {
+                        File hubConfigFile = new File(hubDir, "config/platform_projects.json")
+                        if (hubConfigFile.exists()) {
+                            try {
+                                def hubJson = new groovy.json.JsonSlurper().parse(hubConfigFile)
+                                def curPath = projectDir.canonicalPath.replace('\\', '/').toLowerCase()
+                                def matchedMod = hubJson.find { name, data ->
+                                    data.root_dir && curPath.contains(data.root_dir.replace('\\', '/').toLowerCase())
+                                }?.key
+                                if (matchedMod) {
+                                    File targetArchiveDir = new File(hubDir, "archives/${matchedMod}")
+                                    if (!targetArchiveDir.exists()) {
+                                        targetArchiveDir.mkdirs()
+                                    }
+                                    def targetFileToCopy = (tasks.findByName('remapJar') ?: tasks.findByName('jar')).archiveFile.get().asFile
+                                    copy {
+                                        from targetFileToCopy
+                                        into targetArchiveDir
+                                    }
+                                    println "[HUB-ARCHIVE] Successfully copied ${targetFileToCopy.name} to release hub archives: ${targetArchiveDir.canonicalPath}"
+                                }
+                            } catch (Exception e) {
+                                println "[HUB-ARCHIVE] Note: Could not copy to release hub: ${e.message}"
+                            }
+                        }
+                    }
+
+                    // External Vault Archive (OS-guarded for headless CI)
+                    if (file("D:/Minecraft Mod Archive Jars").exists()) {
+                        def fnLower = jarFile.name.toLowerCase()
+                        if (!fnLower.endsWith("-dev.jar") && !fnLower.endsWith("-sources.jar") && !fnLower.endsWith("-common.jar") && !fnLower.endsWith("-all.jar") && !fnLower.endsWith("-javadoc.jar")) {
+                            def vaultDir = file("D:/Minecraft Mod Archive Jars/Max Elytra Fly Speed")
+                            vaultDir.mkdirs()
+                            copy {
+                                from jarFile
+                                into vaultDir
+                            }
+                            println "[DEPLOY-POINT-3] Copied ${jarFile.name} to external vault: ${vaultDir.canonicalPath}"
+                        }
+                    }
+                }
+            }
+        }
+
+        tasks.named('build').configure {
+            finalizedBy archiveTask
+        }
+    }
+}
